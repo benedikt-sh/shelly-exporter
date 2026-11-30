@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet test
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet publish ShellyExporter.Cli -c Release -r linux-x64 -o publish -p:Version=${GITHUB_REF_NAME#v}
+      - run: tar -czf shelly-exporter-linux-x64.tar.gz -C publish ShellyExporter.Cli
+      - run: gh release create "$GITHUB_REF_NAME" shelly-exporter-linux-x64.tar.gz --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

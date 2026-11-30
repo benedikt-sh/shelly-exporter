@@ -1,0 +1,129 @@
+root = true
+
+[*]
+indent_style = tab
+tab_width = 4
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+trim_trailing_whitespace = true
+
+[*.{json,yml,yaml}]
+tab_width = 2
+
+[*.cs]
+max_line_length = 120
+guidelines = 120
+
+# Prefer var only when the type is apparent from the right-hand side
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+
+# Enforce a consistent modifier ordering (e.g. public static readonly)
+csharp_preferred_modifier_order = public, private, protected, internal, file, static, extern, new, virtual, abstract, sealed, override, readonly, unsafe, required, volatile, async:suggestion
+
+# Avoid this. qualification unless required for disambiguation
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion
+
+# Prefer language keywords over BCL types (int instead of Int32)
+dotnet_style_predefined_type_for_locals_parameters_members = true:suggestion
+dotnet_style_predefined_type_for_member_access = true:suggestion
+
+# Place using directives outside the namespace and sort System.* first
+csharp_using_directive_placement = outside_namespace:suggestion
+dotnet_sort_system_directives_first = true
+
+# Prefer modern pattern matching syntax over older casts and null checks
+csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion
+csharp_style_pattern_matching_over_as_with_null_check = true:suggestion
+csharp_style_inlined_variable_declaration = true:suggestion
+
+# Mark fields readonly when never reassigned after construction
+dotnet_style_readonly_field = true:suggestion
+
+# Prefer null-aware operators (??, ?.) and "is null" over reference equality
+dotnet_style_coalesce_expression = true:suggestion
+dotnet_style_null_propagation = true:suggestion
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:suggestion
+csharp_style_throw_expression = true:suggestion
+csharp_style_conditional_delegate_call = true:suggestion
+
+# Prefer explicit and inferred tuple/anonymous type member names
+dotnet_style_explicit_tuple_names = true:suggestion
+dotnet_style_prefer_inferred_tuple_names = true:suggestion
+dotnet_style_prefer_inferred_anonymous_type_member_names = true:suggestion
+
+# Prefer auto-properties over manual backing fields
+dotnet_style_prefer_auto_properties = true:suggestion
+
+# Prefer object/collection initializers over post-construction assignments
+dotnet_style_object_initializer = true:suggestion
+dotnet_style_collection_initializer = true:suggestion
+
+# Mark local functions static when they do not capture enclosing state
+csharp_prefer_static_local_function = true:suggestion
+
+# Prefer switch expressions over switch statements where applicable
+csharp_style_prefer_switch_expression = true:suggestion
+
+# Always use braces, even for single-line bodies
+csharp_prefer_braces = true:suggestion
+
+# Allman-style braces: opening brace always on a new line
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_between_query_expression_clauses = true
+
+# Constants use PascalCase
+dotnet_naming_rule.constant_fields_should_be_pascal_case.severity = suggestion
+dotnet_naming_rule.constant_fields_should_be_pascal_case.symbols = constant_fields
+dotnet_naming_rule.constant_fields_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.constant_fields.applicable_kinds = field
+dotnet_naming_symbols.constant_fields.required_modifiers = const
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+# Private and internal fields use _camelCase (underscore prefix)
+dotnet_naming_rule.camel_case_for_private_internal_fields.severity = suggestion
+dotnet_naming_rule.camel_case_for_private_internal_fields.symbols = private_internal_fields
+dotnet_naming_rule.camel_case_for_private_internal_fields.style = camel_case_underscore_style
+dotnet_naming_symbols.private_internal_fields.applicable_kinds = field
+dotnet_naming_symbols.private_internal_fields.applicable_accessibilities = private, internal
+dotnet_naming_style.camel_case_underscore_style.required_prefix = _
+dotnet_naming_style.camel_case_underscore_style.capitalization = camel_case
+
+# Always expand object/collection initializers with multiple members across multiple lines
+resharper_wrap_object_and_collection_initializer_style = chop_always
+resharper_place_simple_initializer_on_single_line = true
+
+# Rider / ReSharper line length (mirrors max_line_length above)
+resharper_max_line_length = 120
+resharper_csharp_max_line_length = 120
+resharper_wrap_line_length = 120
+
+# Inheritance list always wraps so ": IFoo, IBar" sits below the type declaration
+resharper_place_type_constraints_on_same_line = true
+resharper_wrap_before_first_type_parameter_constraint = false
+resharper_wrap_extends_list_style = chop_always
+resharper_place_simple_extends_list_on_same_line = false
+resharper_wrap_before_extends_colon = true
+
+# Keep user-authored line breaks in chained method calls instead of collapsing them
+resharper_wrap_chained_method_calls = chop_if_long
+resharper_wrap_after_dot_in_method_calls = false
+resharper_keep_existing_invocation_parens_arrangement = true
+resharper_keep_existing_expr_member_arrangement = true
+resharper_keep_existing_linebreaks = true
+
+# Var preferences mirrored for ReSharper's own engine
+resharper_use_var_when_evident = true
+resharper_suggest_var_or_type_built_in_types = use_explicit_type
+resharper_suggest_var_or_type_simple_types = use_var_when_evident
+resharper_suggest_var_or_type_elsewhere = use_explicit_type

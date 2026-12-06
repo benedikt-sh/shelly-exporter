@@ -1,12 +1,12 @@
 # shelly-exporter
 
-Prometheus metrics exporter for shelly smart plugs
+Unofficial prometheus exporter for Shelly Gen2 smart plugs and newer devices.
+
+Not affiliated with or endorsed by Shelly Group.
 
 The exporter talks to the local RPC API of Shelly Gen2 and newer devices. It reads the devices every time its
 `/metrics` endpoint is scraped. Tested with the Shelly Plus Plug S (firmware 1.7.6) and the Shelly Plug S Gen3
 (firmware 2.2.0).
-
-Not affiliated with or endorsed by Shelly Group.
 
 ## Installation
 

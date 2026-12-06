@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
@@ -18,7 +18,7 @@
 		<PackageReference Include="prometheus-net" Version="8.2.1"/>
 		<PackageReference Include="Vecc.YamlDotNet.Analyzers.StaticGenerator" Version="18.1.0" PrivateAssets="all"/>
 		<PackageReference Include="YamlDotNet" Version="18.1.0"/>
-		<PackageReference Include="ShellyRpc" Version="0.1.0-alpha.3"/>
+		<PackageReference Include="ShellyRpc" Version="0.1.0"/>
 	</ItemGroup>
 
 </Project>

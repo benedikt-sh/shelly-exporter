@@ -57,3 +57,9 @@ TestResult.xml
 nunit-*.xml
 
 .idea
+
+# Rider / ReSharper personal settings
+*.DotSettings.user
+
+# Local exporter configuration with device credentials
+/config.yml

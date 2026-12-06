@@ -8,13 +8,9 @@ The exporter talks to the local RPC API of Shelly Gen2 and newer devices. It rea
 
 ## Configuration
 
-```bash
-shelly-exporter config.yml
-```
-
 ```yaml
 exporter:
-  port: 8080
+  listen_address: 0.0.0.0:8080
   request_timeout_seconds: 3
   scraping_targets:
     - base_url: http://192.168.1.10
@@ -24,13 +20,16 @@ exporter:
       password: secret
 ```
 
-| Key                       | Description                                                   |
-|---------------------------|---------------------------------------------------------------|
-| `port`                    | Port of the `/metrics` endpoint.                              |
-| `request_timeout_seconds` | Timeout of a single request to a device. Defaults to 3.       |
-| `base_url`                | URL of the device.                                            |
-| `username`                | Digest auth user. Defaults to `admin`.                        |
-| `password`                | Digest auth password, if authentication is enabled on device. |
+| Key                       | Description                                                                    |
+|---------------------------|--------------------------------------------------------------------------------|
+| `listen_address`          | IP address and port of the `/metrics` endpoint. Defaults to `0.0.0.0:8080`.    |
+| `request_timeout_seconds` | Timeout of a single request to a device. Defaults to 3.                        |
+| `base_url`                | URL of the device.                                                             |
+| `username`                | Digest auth user. Defaults to `admin`.                                         |
+| `password`                | Digest auth password, if authentication is enabled on device.                  |
+
+The `/metrics` endpoint has no authentication and exposes device names, MAC addresses and firmware versions. Use
+`127.0.0.1:8080` as `listen_address` if the scraper runs on the same host.
 
 ## Metrics
 

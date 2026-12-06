@@ -1,0 +1,49 @@
+// Scrape the Shelly exporter and push its metrics to the central OTLP gateway.
+//
+// Environment:
+//   OTLP_GATEWAY_ENDPOINT    gateway address, e.g. otlp.example.com:443
+//   OTLP_GATEWAY_USERNAME    basic auth username, must match the gateway's htpasswd entry
+//   SHELLY_EXPORTER_ADDRESS  address of the exporter, defaults to localhost:8080
+//
+// The OTLP key is read from /etc/alloy/otlp.key. The file is watched, so a rotated key is picked up without a
+// restart.
+
+local.file "otlp_key" {
+	filename  = "/etc/alloy/otlp.key"
+	is_secret = true
+}
+
+otelcol.auth.basic "gateway" {
+	username = sys.env("OTLP_GATEWAY_USERNAME")
+	password = local.file.otlp_key.content
+}
+
+otelcol.exporter.otlp "gateway" {
+	// TLS is implicit on :443; auth carries this host's key.
+	client {
+		endpoint = sys.env("OTLP_GATEWAY_ENDPOINT")
+		auth     = otelcol.auth.basic.gateway.handler
+	}
+}
+
+prometheus.scrape "shelly_exporter" {
+	targets = [{
+		"__address__" = coalesce(sys.env("SHELLY_EXPORTER_ADDRESS"), "localhost:8080"),
+		"instance"    = constants.hostname,
+	}]
+	job_name        = "shelly-exporter"
+	scrape_interval = "15s"
+	forward_to      = [otelcol.receiver.prometheus.to_otlp.receiver]
+}
+
+otelcol.receiver.prometheus "to_otlp" {
+	output {
+		metrics = [otelcol.processor.batch.gateway.input]
+	}
+}
+
+otelcol.processor.batch "gateway" {
+	output {
+		metrics = [otelcol.exporter.otlp.gateway.input]
+	}
+}

@@ -6,6 +6,22 @@ The exporter talks to the local RPC API of Shelly Gen2 and newer devices. It rea
 `/metrics` endpoint is scraped. Tested with the Shelly Plus Plug S (firmware 1.7.6) and the Shelly Plug S Gen3
 (firmware 2.2.0).
 
+Not affiliated with or endorsed by Shelly Group.
+
+## Installation
+
+Download `shelly-exporter-linux-x64.tar.gz` or `shelly-exporter-linux-arm64.tar.gz` from the
+[releases](https://github.com/benedikt-sh/shelly-exporter/releases). The archive contains a single native binary,
+no .NET runtime is needed.
+
+```bash
+tar \
+  --extract \
+  --gzip \
+  --file shelly-exporter-linux-x64.tar.gz
+./shelly-exporter config.yml
+```
+
 ## Configuration
 
 ```yaml

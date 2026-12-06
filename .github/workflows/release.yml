@@ -31,7 +31,7 @@ jobs:
         with:
           dotnet-version: 11.0.x
       - run: dotnet publish ShellyExporter.Cli -c Release -r ${{ matrix.rid }} -o publish -p:Version=${GITHUB_REF_NAME#v}
-      - run: tar -czf shelly-exporter-${{ matrix.rid }}.tar.gz -C publish ShellyExporter.Cli
+      - run: tar -czf shelly-exporter-${{ matrix.rid }}.tar.gz -C publish shelly-exporter
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.rid }}
@@ -46,6 +46,18 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           merge-multiple: true
-      - run: gh release create "$GITHUB_REF_NAME" *.tar.gz --repo "$GITHUB_REPOSITORY" --generate-notes
+      - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease_flag=()
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]
+          then
+            prerelease_flag=(--prerelease)
+          fi
+
+          gh release create "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --generate-notes \
+            "${prerelease_flag[@]}" \
+            ./*.tar.gz

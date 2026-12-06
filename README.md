@@ -6,15 +6,27 @@ The exporter talks to the local RPC API of Shelly Gen2 and newer devices. It rea
 `/metrics` endpoint is scraped. Tested with the Shelly Plus Plug S (firmware 1.7.6) and the Shelly Plug S Gen3
 (firmware 2.2.0).
 
-## Configuration
+Not affiliated with or endorsed by Shelly Group.
+
+## Installation
+
+Download `shelly-exporter-linux-x64.tar.gz` or `shelly-exporter-linux-arm64.tar.gz` from the
+[releases](https://github.com/benedikt-sh/shelly-exporter/releases). The archive contains a single native binary,
+no .NET runtime is needed.
 
 ```bash
-shelly-exporter config.yml
+tar \
+  --extract \
+  --gzip \
+  --file shelly-exporter-linux-x64.tar.gz
+./shelly-exporter config.yml
 ```
+
+## Configuration
 
 ```yaml
 exporter:
-  port: 8080
+  listen_address: 0.0.0.0:8080
   request_timeout_seconds: 3
   scraping_targets:
     - base_url: http://192.168.1.10
@@ -24,13 +36,16 @@ exporter:
       password: secret
 ```
 
-| Key                       | Description                                                   |
-|---------------------------|---------------------------------------------------------------|
-| `port`                    | Port of the `/metrics` endpoint.                              |
-| `request_timeout_seconds` | Timeout of a single request to a device. Defaults to 3.       |
-| `base_url`                | URL of the device.                                            |
-| `username`                | Digest auth user. Defaults to `admin`.                        |
-| `password`                | Digest auth password, if authentication is enabled on device. |
+| Key                       | Description                                                                    |
+|---------------------------|--------------------------------------------------------------------------------|
+| `listen_address`          | IP address and port of the `/metrics` endpoint. Defaults to `0.0.0.0:8080`.    |
+| `request_timeout_seconds` | Timeout of a single request to a device. Defaults to 3.                        |
+| `base_url`                | URL of the device.                                                             |
+| `username`                | Digest auth user. Defaults to `admin`.                                         |
+| `password`                | Digest auth password, if authentication is enabled on device.                  |
+
+The `/metrics` endpoint has no authentication and exposes device names, MAC addresses and firmware versions. Use
+`127.0.0.1:8080` as `listen_address` if the scraper runs on the same host.
 
 ## Metrics
 

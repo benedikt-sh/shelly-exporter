@@ -2,7 +2,7 @@ namespace ShellyExporter.Cli.Configuration;
 
 public class ApplicationConfiguration
 {
-	public int Port { get; set; }
+	public string ListenAddress { get; set; } = "0.0.0.0:8080";
 
 	public double RequestTimeoutSeconds { get; set; } = 3;
 

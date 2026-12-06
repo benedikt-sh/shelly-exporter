@@ -1,0 +1,12 @@
+changelog:
+  categories:
+    - title: Breaking Changes
+      labels:
+        - breaking-change
+    - title: Dependencies
+      labels:
+        - nuget-deps
+        - github-actions-deps
+    - title: Other Changes
+      labels:
+        - "*"

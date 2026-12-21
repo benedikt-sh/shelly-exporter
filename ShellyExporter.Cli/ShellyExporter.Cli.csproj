@@ -18,7 +18,7 @@
 		<PackageReference Include="prometheus-net" Version="8.2.1"/>
 		<PackageReference Include="Vecc.YamlDotNet.Analyzers.StaticGenerator" Version="18.1.2" PrivateAssets="all"/>
 		<PackageReference Include="YamlDotNet" Version="18.1.2"/>
-		<PackageReference Include="ShellyRpc" Version="0.1.0"/>
+		<PackageReference Include="ShellyRpc" Version="0.1.1"/>
 	</ItemGroup>
 
 </Project>

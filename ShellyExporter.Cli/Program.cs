@@ -16,6 +16,12 @@ public static class Program
 {
 	public static async Task<int> Main(string[] arguments)
 	{
+		if (arguments.Contains("-v") || arguments.Contains("--version"))
+		{
+			Console.WriteLine(ApplicationInfo.Title);
+			return 0;
+		}
+
 		if (arguments.Length != 1)
 		{
 			Console.WriteLine("Please specify configuration file path: shelly-exporter <config_file_path>");
@@ -84,6 +90,7 @@ public static class Program
 			})
 		);
 
+		app.Logger.LogInformation("{Banner}", ApplicationInfo.Banner);
 		app.Logger.LogInformation("Starting application, listening on {ListenAddress}", listenEndPoint);
 		await app.RunAsync();
 

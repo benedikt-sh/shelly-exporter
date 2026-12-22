@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Runtime.InteropServices;
 
 namespace ShellyExporter.Cli;
 
@@ -19,7 +20,10 @@ public static class ApplicationInfo
 
 	public static string Commit { get; } = _versionParts is [_, var commit] ? commit[..10] : "unknown";
 
-	public static string Summary { get; } = $"{Name} {Version}\nCommit: {Commit}";
+	public static string Runtime { get; } =
+		$"{RuntimeInformation.FrameworkDescription} ({RuntimeInformation.RuntimeIdentifier})";
+
+	public static string Summary { get; } = $"{Name} {Version}\nCommit: {Commit}\nRuntime: {Runtime}";
 
 	public static string Banner { get; } = CreateBanner();
 

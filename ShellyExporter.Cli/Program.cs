@@ -81,6 +81,17 @@ public static class Program
 		ShellyMetricsCollector collector = app.Services.GetRequiredService<ShellyMetricsCollector>();
 		registry.AddBeforeCollectCallback(collector.CollectAsync);
 
+		Metrics
+			.WithCustomRegistry(registry)
+			.CreateGauge(
+				"shelly_exporter_build_info",
+				"Version and commit of the exporter. Always 1.",
+				"version",
+				"commit"
+			)
+			.WithLabels(ApplicationInfo.Version, ApplicationInfo.Commit)
+			.Set(1);
+
 		app.MapGet(
 			"/metrics",
 			(RequestDelegate)(async context =>

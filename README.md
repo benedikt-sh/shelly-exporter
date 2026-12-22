@@ -49,11 +49,13 @@ The `/metrics` endpoint has no authentication and exposes device names, MAC addr
 
 ## Metrics
 
-Every metric has a `mac` label with the MAC address of the device. Values a device does not report are not
-exported. If a device is unreachable, only `shelly_up` (set to 0) and `shelly_device_info` remain.
+Every metric except `shelly_exporter_build_info` has a `mac` label with the MAC address of the device. Values a
+device does not report are not exported. If a device is unreachable, only `shelly_up` (set to 0) and
+`shelly_device_info` remain of it.
 
 | Metric                                 | Type    | Description                                                                      |
 |----------------------------------------|---------|----------------------------------------------------------------------------------|
+| `shelly_exporter_build_info`           | gauge   | Always 1. Labels `version` and `commit` of the exporter.                         |
 | `shelly_up`                            | gauge   | 1 if the last request to the device succeeded, 0 otherwise.                      |
 | `shelly_device_info`                   | gauge   | Always 1. Labels `id`, `name`, `model`, `generation`, `app`, `firmware_version`. |
 | `shelly_switch_output`                 | gauge   | 1 if the output is on, 0 otherwise.                                              |

@@ -18,7 +18,7 @@ public static class Program
 	{
 		if (arguments.Contains("-v") || arguments.Contains("--version"))
 		{
-			Console.WriteLine(ApplicationInfo.Title);
+			Console.WriteLine(ApplicationInfo.Summary);
 			return 0;
 		}
 

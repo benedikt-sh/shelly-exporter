@@ -6,19 +6,26 @@ public static class ApplicationInfo
 {
 	private static readonly Assembly _assembly = typeof(ApplicationInfo).Assembly;
 
+	// The SDK appends the commit hash to the informational version: <version>+<commit>.
+	// It is missing if the project is built outside of a git repository.
+	private static readonly string[] _versionParts = _assembly
+		.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!
+		.InformationalVersion
+		.Split('+', 2);
+
 	public static string Name { get; } = _assembly.GetName().Name!;
 
-	// AssemblyName.Version drops pre-release suffixes such as "-alpha.1", the informational version keeps them.
-	public static string Version { get; } =
-		_assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
+	public static string Version { get; } = _versionParts[0];
 
-	public static string Title { get; } = $"{Name} {Version}";
+	public static string Commit { get; } = _versionParts.ElementAtOrDefault(1) ?? "unknown";
+
+	public static string Summary { get; } = $"{Name} {Version}\nCommit: {Commit}";
 
 	public static string Banner { get; } = CreateBanner();
 
 	private static string CreateBanner()
 	{
-		var separator = new string('=', Title.Length);
-		return string.Join('\n', separator, Title, separator);
+		var separator = new string('=', Summary.Split('\n').Max(line => line.Length));
+		return string.Join('\n', separator, Summary, separator);
 	}
 }

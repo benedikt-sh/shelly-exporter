@@ -17,7 +17,7 @@ public static class ApplicationInfo
 
 	public static string Version { get; } = _versionParts[0];
 
-	public static string Commit { get; } = _versionParts.ElementAtOrDefault(1) ?? "unknown";
+	public static string Commit { get; } = _versionParts is [_, var commit] ? commit[..10] : "unknown";
 
 	public static string Summary { get; } = $"{Name} {Version}\nCommit: {Commit}";
 
